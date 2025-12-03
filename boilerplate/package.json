@@ -34,6 +34,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@expo/config-plugins": "^54.0.2",
     "@expo-google-fonts/space-grotesk": "^0.4.0",
     "@expo/metro-runtime": "~6.1.2",
     "@react-navigation/bottom-tabs": "^7.2.0",
@@ -76,6 +77,7 @@
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "^13.2.0",
     "@types/jest": "^29.5.14",
+    "@types/node": "^24.10.1",
     "@types/react": "~19.1.10",
     "babel-jest": "^29.2.1",
     "dependency-cruiser": "^17.0.2",
@@ -94,6 +96,7 @@
     "reactotron-react-js": "^3.3.11",
     "reactotron-react-native": "^5.0.5",
     "reactotron-react-native-mmkv": "^0.2.6",
+    "jscodeshift": "^0.15.1",
     "solidarity": "^3.0.4",
     "ts-jest": "^29.1.1",
     "tsx": "^4.20.3",
