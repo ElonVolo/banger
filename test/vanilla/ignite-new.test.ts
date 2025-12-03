@@ -66,6 +66,27 @@ describe("ignite new", () => {
       expect(templates).toContain("app-icon")
     })
 
+    describe("banger", () => {
+      describe("vscode directory", () => {
+        const vscodeDir = filesystem.path(appPath, ".vscode")
+
+        it("should have created .vscode directory", () => {
+          expect(filesystem.exists(vscodeDir)).toBe("dir")
+        })
+
+        it("should have created .vscode directory with settings.json", () => {
+          const vscodeDir = filesystem.path(appPath, ".vscode")
+          const settingsFile = filesystem.path(appPath, ".vscode", "settings.json")
+          expect(filesystem.exists(settingsFile)).toBe("file")
+        })
+
+        it("should have created .vscode directory with launch.json", () => {
+          const settingsFile = filesystem.path(appPath, ".vscode", "launch.json")
+          expect(filesystem.exists(settingsFile)).toBe("file")
+        })
+      })
+    })
+
     it("should have created an apple privacy manifest file", () => {
       // now let's examine the spun-up app
       const dirs = filesystem.list(appPath + `/ios/${APP_NAME}/`)
@@ -261,6 +282,31 @@ describe("ignite new", () => {
       // #endregion
 
       // we're done!
+    })
+
+    describe("banger", () => {
+      describe("vscode directory", () => {
+        const vscodeDir = filesystem.path(appPath, ".vscode")
+  
+        it("should have created .vscode directory", () => {
+          expect(filesystem.exists(vscodeDir)).toBe("dir")
+        })
+  
+        it("with settings.json", () => {
+          const settingsFile = filesystem.path(vscodeDir, "settings.json")
+          expect(filesystem.exists(settingsFile)).toBe("file")
+        })
+  
+        it("with launch.json", () => {
+          const launchFile = filesystem.path(vscodeDir, "launch.json")
+          expect(filesystem.exists(launchFile)).toBe("file")
+        })
+  
+        it("with launch.json", () => {
+          const extensionsFile = filesystem.path(vscodeDir "extensions.json")
+          expect(filesystem.exists(extensionsFile)).toBe("file")
+        })
+      })
     })
   })
 

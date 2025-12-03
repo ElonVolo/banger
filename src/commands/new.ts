@@ -534,7 +534,6 @@ module.exports = {
         boilerplatePath,
         targetPath,
         excluded: [
-          ".vscode",
           "node_modules",
           "yarn.lock",
           "bun.lockb",
