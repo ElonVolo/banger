@@ -4,7 +4,7 @@
   "private": true,
   "main": "index.tsx",
   "scripts": {
-    "start": "check-env && expo start -c",
+    "start": "check-env && expo start -c --dev-client",
     "android": "check-env && expo run:android",
     "ios": "check-env && expo run:ios",
     "web": "check-env && expo start --web",
