@@ -1,0 +1,13 @@
+{
+  "$schema": "./solidaritySchema.json",
+  "requirements": {
+    "Node": [
+      {
+        "rule": "cli",
+        "binary": "node",
+        "semver": ">=22.13.0",
+        "error": "Upgrade to latest node >= 22.13.0 please."
+      }
+    ]
+  }
+}
