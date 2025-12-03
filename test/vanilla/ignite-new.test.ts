@@ -303,7 +303,7 @@ describe("ignite new", () => {
         })
   
         it("with launch.json", () => {
-          const extensionsFile = filesystem.path(vscodeDir "extensions.json")
+          const extensionsFile = filesystem.path(vscodeDir, "extensions.json")
           expect(filesystem.exists(extensionsFile)).toBe("file")
         })
       })
