@@ -75,7 +75,6 @@ describe("ignite new", () => {
         })
 
         it("should have created .vscode directory with settings.json", () => {
-          const vscodeDir = filesystem.path(appPath, ".vscode")
           const settingsFile = filesystem.path(appPath, ".vscode", "settings.json")
           expect(filesystem.exists(settingsFile)).toBe("file")
         })
@@ -83,6 +82,18 @@ describe("ignite new", () => {
         it("should have created .vscode directory with launch.json", () => {
           const settingsFile = filesystem.path(appPath, ".vscode", "launch.json")
           expect(filesystem.exists(settingsFile)).toBe("file")
+        })
+      })
+
+      describe("environment sanity checks", () => {
+        it("should have created a check-env script", () => {
+          const checkEnvScript = filesystem.path(appPath, "scripts", "check-env.sh")
+          expect(filesystem.exists(checkEnvScript)).toBe("file")
+        })
+
+        it("should have created a pre-commit script", () => {
+          const preCommitScript = filesystem.path(appPath, "pre-commit")
+          expect(filesystem.exists(preCommitScript)).toBe("file")
         })
       })
     })
@@ -294,26 +305,26 @@ describe("ignite new", () => {
 
       describe("vscode directory", () => {
         const vscodeDir = filesystem.path(appPath, ".vscode")
-  
+
         it("should have created .vscode directory", () => {
           expect(filesystem.exists(vscodeDir)).toBe("dir")
         })
-  
+
         it("with settings.json", () => {
           const settingsFile = filesystem.path(vscodeDir, "settings.json")
           expect(filesystem.exists(settingsFile)).toBe("file")
         })
-  
+
         it("with launch.json", () => {
           const launchFile = filesystem.path(vscodeDir, "launch.json")
           expect(filesystem.exists(launchFile)).toBe("file")
         })
-  
+
         it("with launch.json", () => {
           const extensionsFile = filesystem.path(vscodeDir, "extensions.json")
           expect(filesystem.exists(extensionsFile)).toBe("file")
         })
-      })    
+      })
     })
   })
 
