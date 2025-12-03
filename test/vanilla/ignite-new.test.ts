@@ -285,6 +285,13 @@ describe("ignite new", () => {
     })
 
     describe("banger", () => {
+      describe("root directory files", () => {
+        it("should have created .editorconfig file", () => {
+          const editorConfigFile = filesystem.path(appPath, ".editorconfig")
+          expect(filesystem.exists(editorConfigFile)).toBe("file")
+        })
+      })
+
       describe("vscode directory", () => {
         const vscodeDir = filesystem.path(appPath, ".vscode")
   
@@ -306,7 +313,7 @@ describe("ignite new", () => {
           const extensionsFile = filesystem.path(vscodeDir, "extensions.json")
           expect(filesystem.exists(extensionsFile)).toBe("file")
         })
-      })
+      })    
     })
   })
 
