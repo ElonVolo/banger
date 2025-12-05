@@ -5,9 +5,25 @@ import { KeyboardProvider } from "react-native-keyboard-controller"
 import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context"
 
 import { initI18n } from "@/i18n"
+import { YourBarService } from "@/services/bar/implementations/YourBarService/YourBarService"
+import { MyFooService } from "@/services/foo/implementations/MyFooService/MyFooService"
+import { ServiceProvider } from "@/services/ServiceContext"
+import { Services } from "@/services/Services"
 import { ThemeProvider } from "@/theme/context"
 import { customFontsToLoad } from "@/theme/typography"
 import { loadDateFnsLocale } from "@/utils/formatDate"
+
+// @ts-expect-error
+const services: Services = {
+  // foo: new MyFooService(),
+  // bar: new YourBarService(),
+}
+
+// How to use services:
+// import { useServices } from "@/services/ServiceContext"
+// const { foo, bar } = useServices()
+// foo.speak()
+// bar.speak()
 
 SplashScreen.preventAutoHideAsync()
 
@@ -46,11 +62,13 @@ export default function Root() {
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <ServiceProvider services={services || null}>
       <ThemeProvider>
         <KeyboardProvider>
           <Slot />
         </KeyboardProvider>
       </ThemeProvider>
+      </ServiceProvider>
     </SafeAreaProvider>
   )
 }
