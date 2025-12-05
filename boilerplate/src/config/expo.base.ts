@@ -15,6 +15,16 @@ const baseConfig: Partial<ExpoConfig> & ConfigBaseProps = {
   name: "HelloWorld",
   slug: "HelloWorld",
   scheme: "helloworld",
+  version: "1.0.0",
+  orientation: "portrait",
+  userInterfaceStyle: "automatic",
+  icon: "./assets/icon.png",
+  updates: {
+    fallbackToCacheTimeout: 0,
+  },
+  newArchEnabled: true,
+  jsEngine: "hermes",
+  assetBundlePatterns: ["**/*"],
   android: {
     icon: "./assets/images/app-icon-android-legacy.png",
     package: "com.helloworld",
@@ -23,6 +33,7 @@ const baseConfig: Partial<ExpoConfig> & ConfigBaseProps = {
       backgroundImage: "./assets/images/app-icon-android-adaptive-background.png",
     },
     allowBackup: false,
+    edgeToEdgeEnabled: true,
   },
   ios: {
     icon: "./assets/images/app-icon-ios.png",
@@ -43,6 +54,10 @@ const baseConfig: Partial<ExpoConfig> & ConfigBaseProps = {
       ],
     },
   },
+  web: {
+    favicon: "./assets/images/app-icon-web-favicon.png",
+    bundler: "metro",
+  },
   plugins: [
     "expo-localization",
     "expo-font",
@@ -55,6 +70,16 @@ const baseConfig: Partial<ExpoConfig> & ConfigBaseProps = {
         backgroundColor: "#191015",
       },
     ],
+    [
+      "react-native-edge-to-edge",
+      {
+        android: {
+          parentTheme: "Light",
+          enforceNavigationBarContrast: false,
+        },
+      },
+    ],
+    "expo-build-properties",
     "expo-router",
     [
       "expo-media-library",
@@ -66,20 +91,6 @@ const baseConfig: Partial<ExpoConfig> & ConfigBaseProps = {
     ],
     require("../../plugins/withSplashScreen").withSplashScreen,
   ],
-  version: "1.0.0",
-  orientation: "portrait",
-  userInterfaceStyle: "automatic",
-  icon: "./assets/icon.png",
-  updates: {
-    fallbackToCacheTimeout: 0,
-  },
-  newArchEnabled: true,
-  jsEngine: "hermes",
-  assetBundlePatterns: ["**/*"],
-  web: {
-    favicon: "./assets/images/app-icon-web-favicon.png",
-    bundler: "metro",
-  },
   experiments: {
     tsconfigPaths: true,
     typedRoutes: true,
