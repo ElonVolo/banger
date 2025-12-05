@@ -103,7 +103,7 @@ const baseConfig: Partial<ExpoConfig> & ConfigBaseProps = {
       projectId: "b69306f9-c127-4219-a925-ef11850ee46b",
     },
   },
-  owner: "helloworld",
+  // owner: "helloworld", // Expo account/organization that owns this project. If not set, defaults to the logged-in user's username.
   ignite: {
     version: "10.1.9",
   },
