@@ -2,16 +2,16 @@ import { ExpoConfig } from "@expo/config"
 import { baseConfig } from "./expo.base"
 
 export const demoConfig: Partial<ExpoConfig> = {
-  name: "Phenom RXN (demo)",
+  name: "HelloWorld (demo)",
   android: {
     ...baseConfig.android,
-    package: "earth.phenom.phenomrxn.demo",
+    package: "com.helloworld.demo",
   },
   ios: {
     ...baseConfig.ios,
-    bundleIdentifier: "earth.phenom.phenomrxn.demo",
+    bundleIdentifier: "com.helloworld.demo",
   },
   extra: {
-    apiUrl: "https://demo-api.phenom.earth",
+    apiUrl: "https://demo-api.helloworld.com",
   },
 }
