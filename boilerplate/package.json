@@ -30,10 +30,11 @@
     "build:android:device": "eas build --profile development:device --platform android --local",
     "build:android:preview": "eas build --profile preview --platform android --local",
     "build:android:prod": "eas build --profile production --platform android --local",
-    "check-env": "bash scripts/check-env.sh",
+    "migrate-config": "node scripts/migrate-config.js",
     "prepare": "husky"
   },
   "dependencies": {
+    "@expo/config-plugins": "^54.0.2",
     "@expo-google-fonts/space-grotesk": "^0.4.0",
     "@expo/metro-runtime": "~6.1.2",
     "@react-navigation/bottom-tabs": "^7.2.0",
@@ -93,6 +94,7 @@
     "reactotron-react-js": "^3.3.11",
     "reactotron-react-native": "^5.0.5",
     "reactotron-react-native-mmkv": "^0.2.6",
+    "jscodeshift": "^0.15.1",
     "solidarity": "^3.0.4",
     "ts-jest": "^29.1.1",
     "tsx": "^4.20.3",

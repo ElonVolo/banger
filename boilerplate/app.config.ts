@@ -1,41 +1,47 @@
-import { ExpoConfig, ConfigContext } from "@expo/config"
-
 /**
- * Use tsx/cjs here so we can use TypeScript for our Config Plugins
- * and not have to compile them to JavaScript.
- * 
- * See https://docs.expo.dev/config-plugins/plugins/#add-typescript-support-and-convert-to-dynamic-app-config
- */
-import "tsx/cjs"
-
-/**
- * @param config ExpoConfig coming from the static config app.json if it exists
+ * This file imports configuration objects from either the config.dev.js file
+ * or the config.prod.js file depending on whether we are in __DEV__ or not.
  *
- * You can read more about Expo's Configuration Resolution Rules here:
- * https://docs.expo.dev/workflow/configuration/#configuration-resolution-rules
+ * Note that we do not gitignore these files. Unlike on web servers, just because
+ * these are not checked into your repo doesn't mean that they are secure.
+ * In fact, you're shipping a JavaScript bundle with every
+ * config variable in plain text. Anyone who downloads your app can easily
+ * extract them.
+ *
+ * If you doubt this, just bundle your app, and then go look at the bundle and
+ * search it for one of your config variable values. You'll find it there.
+ *
+ * Read more here: https://reactnative.dev/docs/security#storing-sensitive-info
  */
-module.exports = ({ config }: ConfigContext): Partial<ExpoConfig> => {
-  const existingPlugins = config.plugins ?? []
+import "ts-node/register" // Add this to import TypeScript files
+import { ExpoConfig } from "@expo/config"
+import { baseConfig } from "./src/config/expo.base"
+import { productionConfig } from "./src/config/expo.prod"
+import { developmentConfig } from "./src/config/expo.dev"
+import { qaConfig } from "./src/config/expo.qa"
+import { demoConfig } from "./src/config/expo.demo"
 
-  return {
-    ...config,
-    ios: {
-      ...config.ios,
-      // This privacyManifests is to get you started.
-      // See Expo's guide on apple privacy manifests here:
-      // https://docs.expo.dev/guides/apple-privacy/
-      // You may need to add more privacy manifests depending on your app's usage of APIs.
-      // More details and a list of "required reason" APIs can be found in the Apple Developer Documentation.
-      // https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
-      privacyManifests: {
-        NSPrivacyAccessedAPITypes: [
-          {
-            NSPrivacyAccessedAPIType: "NSPrivacyAccessedAPICategoryUserDefaults",
-            NSPrivacyAccessedAPITypeReasons: ["CA92.1"], // CA92.1 = "Access info from same app, per documentation"
-          },
-        ],
-      },
-    },
-    plugins: [...existingPlugins],
-  }
+let ExtraConfig: Partial<ExpoConfig>
+
+if (process.env.APP_ENV === "development") {
+  ExtraConfig = developmentConfig
+} else if (process.env.APP_ENV === "qa") {
+  ExtraConfig = qaConfig
+} else if (process.env.APP_ENV === "demo") {
+  ExtraConfig = demoConfig
+} else {
+  ExtraConfig = productionConfig
 }
+
+// Merge configs while preserving the EAS project ID
+const Config: ExpoConfig = {
+  ...baseConfig,
+  ...ExtraConfig,
+  extra: {
+    ...baseConfig.extra,
+    ...(ExtraConfig.extra || {}),
+    eas: baseConfig.extra?.eas, // Ensure EAS config is always from base config
+  },
+} as ExpoConfig
+
+export default Config
